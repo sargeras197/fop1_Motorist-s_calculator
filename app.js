@@ -11,30 +11,30 @@ const calculators = [
 ];
 
 const fields = {
-  distance: { label: "Відстань", unit: "км", value: 250, min: 0, step: 1 },
-  consumption: { label: "Витрата пального", unit: "л / 100 км", value: 8, min: 0, step: 0.1 },
-  fuelPrice: { label: "Ціна пального", unit: "₴ / л", value: 55, min: 0, step: 0.1 },
+  distance: { label: "Відстань", unit: "км", value: 250, min: 0, step: 0.1 },
+  consumption: { label: "Витрата пального", unit: "л / 100 км", value: 8, min: 0, step: 0.01 },
+  fuelPrice: { label: "Ціна пального", unit: "₴ / л", value: 55, min: 0, step: 0.01 },
   passengers: { label: "Кількість пасажирів", unit: "осіб", value: 2, min: 1, step: 1 },
-  extras: { label: "Платні дороги та паркінг", unit: "₴", value: 0, min: 0, step: 1 },
-  price: { label: "Ціна за літр", unit: "₴ / л", value: 55, min: 0, step: 0.1 },
-  annualKm: { label: "Річний пробіг", unit: "км / рік", value: 15000, min: 0, step: 100 },
-  retrofit: { label: "Вартість встановлення / переплати", unit: "₴", value: 45000, min: 0, step: 500 },
-  maintenance: { label: "Додаткове ТО", unit: "₴ / рік", value: 2500, min: 0, step: 100 },
-  altPrice: { label: "Ціна газу / електроенергії", unit: "₴ / л", value: 30, min: 0, step: 0.1 },
-  altConsumption: { label: "Витрата газу / бензину", unit: "л / 100 км", value: 9.5, min: 0, step: 0.1 },
-  annualInsurance: { label: "Страхування", unit: "₴ / рік", value: 8000, min: 0, step: 100 },
-  annualService: { label: "Планове ТО", unit: "₴ / рік", value: 10000, min: 0, step: 100 },
-  annualTires: { label: "Шини, зберігання та монтаж", unit: "₴ / рік", value: 8000, min: 0, step: 100 },
-  annualParking: { label: "Мийки та паркінг", unit: "₴ / рік", value: 6000, min: 0, step: 100 },
-  depreciation: { label: "Амортизація", unit: "₴ / рік", value: 50000, min: 0, step: 500 },
-  carPrice: { label: "Ціна авто за кордоном", unit: "€", value: 10000, min: 0, step: 100 },
-  engine: { label: "Об'єм двигуна", unit: "см³", value: 1600, min: 0, step: 100 },
+  extras: { label: "Платні дороги та паркінг", unit: "₴", value: 0, min: 0, step: 0.01 },
+  price: { label: "Ціна за літр", unit: "₴ / л", value: 55, min: 0, step: 0.01 },
+  annualKm: { label: "Річний пробіг", unit: "км / рік", value: 15000, min: 0, step: 1 },
+  retrofit: { label: "Вартість встановлення / переплати", unit: "₴", value: 45000, min: 0, step: 0.01 },
+  maintenance: { label: "Додаткове ТО", unit: "₴ / рік", value: 2500, min: 0, step: 0.01 },
+  altPrice: { label: "Ціна газу / електроенергії", unit: "₴ / л", value: 30, min: 0, step: 0.01 },
+  altConsumption: { label: "Витрата газу / бензину", unit: "л / 100 км", value: 9.5, min: 0, step: 0.01 },
+  annualInsurance: { label: "Страхування", unit: "₴ / рік", value: 8000, min: 0, step: 0.01 },
+  annualService: { label: "Планове ТО", unit: "₴ / рік", value: 10000, min: 0, step: 0.01 },
+  annualTires: { label: "Шини, зберігання та монтаж", unit: "₴ / рік", value: 8000, min: 0, step: 0.01 },
+  annualParking: { label: "Мийки та паркінг", unit: "₴ / рік", value: 6000, min: 0, step: 0.01 },
+  depreciation: { label: "Амортизація", unit: "₴ / рік", value: 50000, min: 0, step: 0.01 },
+  carPrice: { label: "Ціна авто за кордоном", unit: "€", value: 10000, min: 0, step: 0.01 },
+  engine: { label: "Об'єм двигуна", unit: "см³", value: 1600, min: 0, step: 1 },
   age: { label: "Вік авто (для акцизу)", unit: "років", value: 5, min: 0, step: 1 },
-  delivery: { label: "Доставка до кордону", unit: "€", value: 1000, min: 0, step: 50 },
-  extraCosts: { label: "Брокер, сертифікація та послуги", unit: "€", value: 500, min: 0, step: 50 },
-  exchange: { label: "Курс євро", unit: "₴ / €", value: 47, min: 0, step: 0.1 },
-  battery: { label: "Ємність батареї", unit: "кВт·год", value: 60, min: 0, step: 1 },
-  registrationFee: { label: "Реєстрація та номери", unit: "₴", value: 1360, min: 0, step: 10 },
+  delivery: { label: "Доставка до кордону", unit: "€", value: 1000, min: 0, step: 0.01 },
+  extraCosts: { label: "Брокер, сертифікація та послуги", unit: "€", value: 500, min: 0, step: 0.01 },
+  exchange: { label: "Курс євро", unit: "₴ / €", value: 47, min: 0, step: 0.01 },
+  battery: { label: "Ємність батареї", unit: "кВт·год", value: 60, min: 0, step: 0.1 },
+  registrationFee: { label: "Реєстрація та номери", unit: "₴", value: 1360, min: 0, step: 0.01 },
   oldWidth: { label: "Ширина старої шини", unit: "мм", value: 205, min: 1, step: 1 },
   oldAspect: { label: "Профіль старої шини", unit: "%", value: 55, min: 1, step: 1 },
   oldRim: { label: "Діаметр старого диска", unit: "дюймів", value: 16, min: 1, step: 1 },
@@ -42,8 +42,8 @@ const fields = {
   newAspect: { label: "Профіль нової шини", unit: "%", value: 50, min: 1, step: 1 },
   newRim: { label: "Діаметр нового диска", unit: "дюймів", value: 17, min: 1, step: 1 },
   speed: { label: "Швидкість", unit: "км / год", value: 80, min: 0, step: 1 },
-  reaction: { label: "Час реакції водія", unit: "секунд", value: 1.5, min: 0, step: 0.1 },
-  conversion: { label: "Значення для конвертації", unit: "", value: 10, min: 0, step: 0.1 }
+  reaction: { label: "Час реакції водія", unit: "секунд", value: 1.5, min: 0, step: 0.01 },
+  conversion: { label: "Значення для конвертації", unit: "", value: 10, min: 0, step: 0.01 }
 };
 
 const selectOptions = {
@@ -59,11 +59,6 @@ const selectOptions = {
     ["snow", "Сніг"],
     ["ice", "Ожеледь"]
   ],
-  unitType: [
-    ["economy", "Витрата пального"],
-    ["pressure", "Тиск у шинах"],
-    ["distance", "Відстань"]
-  ],
   direction: [
     ["toMetric", "У метричну систему"],
     ["toImperial", "В американську систему"]
@@ -74,7 +69,7 @@ const configs = {
   trip: { modes: [{ id: "fuel", label: "Витрати на пальне" }, { id: "electric", label: "Електропоїздка" }] },
   payback: { modes: [{ id: "lpg", label: "Окупність ГБО" }, { id: "electric", label: "Електроавто" }] },
   ownership: { modes: [{ id: "full", label: "Повна вартість" }] },
-  import: { modes: [{ id: "used", label: "Вживане авто" }, { id: "electric", label: "Електроавто" }] },
+  import: { modes: [{ id: "standard", label: "Розрахунок" }] },
   tires: { modes: [{ id: "size", label: "Порівняння розмірів" }] },
   braking: { modes: [{ id: "distance", label: "Гальмівний шлях" }] },
   units: { modes: [{ id: "economy", label: "Витрата пального" }, { id: "pressure", label: "Тиск у шинах" }, { id: "distance", label: "Відстань" }] }
@@ -130,7 +125,6 @@ function makeSelect(id, label, options) {
     option.textContent = text;
     select.append(option);
   }
-  if (id === "fuelType" && state.mode === "electric") select.value = "electric";
   wrapper.append(select);
   return wrapper;
 }
@@ -263,7 +257,6 @@ function renderFields() {
       add("reaction");
       break;
     case "units":
-      addSelect("unitType", "Що конвертуємо?", selectOptions.unitType);
       add("conversion");
       addSelect("direction", "Напрямок", selectOptions.direction);
       break;
@@ -286,9 +279,9 @@ function readValues() {
   return values;
 }
 
-function money(value, currency = "₴") {
+function money(value, currency = "₴", fractionDigits = 2) {
   if (!Number.isFinite(value)) return "—";
-  return `${new Intl.NumberFormat("uk-UA", { maximumFractionDigits: 0 }).format(Math.round(value))} ${currency}`;
+  return `${new Intl.NumberFormat("uk-UA", { maximumFractionDigits: fractionDigits }).format(value)} ${currency}`;
 }
 
 function number(value, digits = 1) {
@@ -307,8 +300,8 @@ function compute(v) {
       const perPassenger = total / v.passengers;
       return [
         item("Загальна вартість", money(total), { primary: true }),
-        item("На одного пасажира", money(perPassenger), { primary: true }),
-        item("Вартість 1 км", v.distance > 0 ? money(total / v.distance) : "—"),
+        item("На одного пасажира", money(perPassenger, "₴", 2), { primary: true }),
+        item("Вартість 1 км", v.distance > 0 ? money(total / v.distance, "₴", 2) : "—"),
         item("Вартість енергії", money(v.distance * v.consumption * v.fuelPrice / 100)),
         item("Платні дороги та паркінг", money(v.extras))
       ];
@@ -321,7 +314,7 @@ function compute(v) {
       const months = annualSaving > 0 ? v.retrofit / annualSaving * 12 : Infinity;
       const years = [1, 3, 5].map(period => item(`Чиста економія за ${period} ${period === 1 ? "рік" : "роки"}`, money(annualSaving * period - v.retrofit)));
       return [
-        item("Економія на 100 км", money(netSavingPerKm * 100), { primary: true }),
+        item("Економія на 100 км", money(netSavingPerKm * 100, "₴", 2), { primary: true }),
         item("Окупність", Number.isFinite(months) ? `${number(months, 1)} міс.` : "Не окупиться", { primary: true, note: "за вказаного пробігу" }),
         item("До окупності", annualSaving > 0 ? `${number(v.retrofit / netSavingPerKm, 0)} км` : "—"),
         ...years
@@ -332,7 +325,7 @@ function compute(v) {
       const annual = fuel + v.annualInsurance + v.annualService + v.annualTires + v.annualParking + v.depreciation;
       return [
         item("Витрати за місяць", money(annual / 12), { primary: true }),
-        item("Вартість 1 км", v.annualKm > 0 ? money(annual / v.annualKm) : "—", { primary: true }),
+        item("Вартість 1 км", v.annualKm > 0 ? money(annual / v.annualKm, "₴", 2) : "—", { primary: true }),
         item("Витрати за рік", money(annual)),
         item("Пальне на рік", money(fuel)),
         item("Страхування, ТО, гума та паркінг", money(v.annualInsurance + v.annualService + v.annualTires + v.annualParking)),
@@ -405,12 +398,12 @@ function compute(v) {
     }
     case "units": {
       const toMetric = form.elements.direction.value === "toMetric";
-      if (v.unitType === "economy") {
+      if (state.mode === "economy") {
         const result = toMetric ? 235.215 / v.conversion : 235.215 / v.conversion;
         const unit = toMetric ? "л / 100 км" : "US MPG";
         return [item("Результат", `${number(result, 2)} ${unit}`, { primary: true }), item("Введено", `${number(v.conversion)} ${toMetric ? "US MPG" : "л / 100 км"}`), item("Примітка", "Використано американські (US) галони")];
       }
-      if (v.unitType === "pressure") {
+      if (state.mode === "pressure") {
         const result = toMetric ? v.conversion * 0.0689476 : v.conversion / 0.0689476;
         const unit = toMetric ? "bar" : "PSI";
         const atmosphere = toMetric ? result * 0.986923 : result / 14.6959;
@@ -436,7 +429,7 @@ function calculate() {
     results.append(message);
     return;
   }
-  if (state.calculator === "units" && ["economy", "pressure"].includes(form.elements.unitType.value) && Number(form.elements.conversion.value) === 0) {
+  if (state.calculator === "units" && ["economy", "pressure"].includes(state.mode) && Number(form.elements.conversion.value) === 0) {
     const message = document.createElement("p");
     message.className = "validation-message";
     message.textContent = "Для перерахунку витрати та тиску введіть значення більше за нуль.";
@@ -478,7 +471,7 @@ function calculate() {
     copy.addEventListener("click", () => {
       const v = readValues();
       const perPassenger = (v.distance * v.consumption * v.fuelPrice / 100 + v.extras) / v.passengers;
-      copyText(`На одну особу: ${money(perPassenger)} за поїздку`);
+      copyText(`На одну особу: ${money(perPassenger, "₴", 2)} за поїздку`);
     });
     results.append(copy);
   }
@@ -541,6 +534,9 @@ document.getElementById("font-select").addEventListener("change", event => {
 });
 document.getElementById("reset-button").addEventListener("click", () => {
   renderFields();
+  for (const input of form.querySelectorAll('input[type="number"]')) {
+    input.value = "0";
+  }
   calculate();
 });
 form.addEventListener("submit", event => event.preventDefault());
