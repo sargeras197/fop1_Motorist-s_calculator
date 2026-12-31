@@ -29,7 +29,7 @@ const fields = {
   depreciation: { label: "Амортизація", unit: "₴ / рік", value: 50000, min: 0, step: 500 },
   carPrice: { label: "Ціна авто за кордоном", unit: "€", value: 10000, min: 0, step: 100 },
   engine: { label: "Об'єм двигуна", unit: "см³", value: 1600, min: 0, step: 100 },
-  age: { label: "Вік авто", unit: "років", value: 5, min: 0, step: 1 },
+  age: { label: "Вік авто (для акцизу)", unit: "років", value: 5, min: 0, step: 1 },
   delivery: { label: "Доставка до кордону", unit: "€", value: 1000, min: 0, step: 50 },
   extraCosts: { label: "Брокер, сертифікація та послуги", unit: "€", value: 500, min: 0, step: 50 },
   exchange: { label: "Курс євро", unit: "₴ / €", value: 47, min: 0, step: 0.1 },
@@ -135,6 +135,14 @@ function makeSelect(id, label, options) {
   return wrapper;
 }
 
+function setFieldUnit(id, unit) {
+  const input = formFields.querySelector(`[name="${id}"]`);
+  const field = input.closest(".field");
+  field.querySelector(".field-unit").textContent = unit;
+  const label = field.querySelector("label").firstChild.textContent;
+  input.setAttribute("aria-label", `${label}, ${unit}`);
+}
+
 function renderNav() {
   nav.replaceChildren();
   for (const calculator of calculators) {
@@ -194,12 +202,12 @@ function renderFields() {
         add("fuelPrice", "Ціна електроенергії");
         formFields.children[1].querySelector("input").value = "18";
         formFields.children[2].querySelector("input").value = "4";
-        formFields.lastElementChild.querySelector(".field-unit").textContent = "₴ / кВт·год";
-        formFields.children[2].querySelector(".field-unit").textContent = "кВт·год / 100 км";
+        setFieldUnit("consumption", "кВт·год / 100 км");
+        setFieldUnit("fuelPrice", "₴ / кВт·год");
       } else {
         add("consumption", "Витрата пального");
         add("fuelPrice", "Ціна пального");
-        if (formFields.children[2]) formFields.children[2].querySelector(".field-unit").textContent = "л / 100 км";
+        setFieldUnit("consumption", "л / 100 км");
       }
       add("passengers");
       add("extras");
@@ -212,8 +220,8 @@ function renderFields() {
       if (state.mode === "electric") {
         formFields.children[2].querySelector("input").value = "4";
         formFields.children[3].querySelector("input").value = "18";
-        formFields.children[2].querySelector(".field-unit").textContent = "₴ / кВт·год";
-        formFields.children[3].querySelector(".field-unit").textContent = "кВт·год / 100 км";
+        setFieldUnit("altPrice", "₴ / кВт·год");
+        setFieldUnit("altConsumption", "кВт·год / 100 км");
       }
       add("annualKm");
       add("retrofit", state.mode === "electric" ? "Переплата за електроавто" : "Вартість встановлення ГБО");
@@ -301,7 +309,8 @@ function compute(v) {
         item("Загальна вартість", money(total), { primary: true }),
         item("На одного пасажира", money(perPassenger), { primary: true }),
         item("Вартість 1 км", v.distance > 0 ? money(total / v.distance) : "—"),
-        item("Вартість енергії", money(v.distance * v.consumption * v.fuelPrice / 100))
+        item("Вартість енергії", money(v.distance * v.consumption * v.fuelPrice / 100)),
+        item("Платні дороги та паркінг", money(v.extras))
       ];
     }
     case "payback": {
@@ -332,10 +341,12 @@ function compute(v) {
     }
     case "import": {
       const customsValue = v.carPrice + v.delivery;
-      const age = Math.max(v.age, 1);
+      const age = Math.min(Math.max(v.age, 1), 15);
       const engineLiters = v.engine / 1000;
-      const exciseRates = { petrol: 50, diesel: 75, hybrid: 100, electric: 1 };
-      const excise = v.fuelType === "electric" ? v.battery : engineLiters * exciseRates[v.fuelType] * age;
+      const exciseRate = v.fuelType === "diesel"
+        ? (v.engine > 3500 ? 150 : 75)
+        : (v.engine > 3000 ? 100 : 50);
+      const excise = v.fuelType === "electric" ? v.battery : engineLiters * exciseRate * age;
       const duty = v.fuelType === "electric" ? 0 : customsValue * 0.1;
       const vat = (customsValue + duty + excise) * 0.2;
       const pensionBase = (customsValue + duty + excise) * v.exchange;
@@ -345,7 +356,11 @@ function compute(v) {
       return [
         item("Орієнтовно «під ключ»", money(total), { primary: true }),
         item("Мито", money(duty * v.exchange)),
-        item("Акциз", money(excise * v.exchange)),
+        item("Акциз", money(excise * v.exchange), {
+          note: v.fuelType === "electric"
+            ? "€1 за 1 кВт·год ємності батареї"
+            : `€${exciseRate} × ${number(engineLiters, 2)} л × коефіцієнт віку ${age}`
+        }),
         item("ПДВ", money(vat * v.exchange)),
         item("Пенсійний фонд", money(pension)),
         item("Реєстрація та номери", money(v.registrationFee)),
@@ -410,7 +425,9 @@ function compute(v) {
 
 function calculate() {
   results.replaceChildren();
-  const invalid = Array.from(form.querySelectorAll('input[type="number"]')).find(input => !input.value || !input.validity.valid);
+  const invalid = Array.from(form.querySelectorAll('input[type="number"]')).find(input =>
+    !input.closest(".field").hidden && (!input.value || !input.validity.valid)
+  );
   if (invalid) {
     const definition = fields[invalid.name];
     const message = document.createElement("p");
@@ -484,22 +501,43 @@ function showToast(message) {
   state.toastTimer = setTimeout(() => toast.classList.remove("visible"), 2200);
 }
 
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+
 function applyTheme(theme) {
-  const resolved = theme === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : theme;
+  const resolved = theme === "system" ? (systemTheme.matches ? "dark" : "light") : theme;
   document.documentElement.dataset.theme = resolved;
+  document.querySelector('meta[name="theme-color"]').content = resolved === "dark" ? "#141a16" : "#f4f6f8";
 }
 
 function applyFont(size) {
   document.documentElement.style.setProperty("--font-scale", { normal: "1", large: "1.1", larger: "1.2" }[size] || "1");
 }
 
+function readPreference(key, fallback, validValues) {
+  try {
+    const value = localStorage.getItem(key);
+    return validValues.includes(value) ? value : fallback;
+  } catch (error) {
+    showToast("Браузер не може зберігати налаштування — вони діятимуть до закриття сторінки.");
+    return fallback;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    showToast("Зміни застосовано, але браузер не може їх зберегти.");
+  }
+}
+
 document.getElementById("theme-select").addEventListener("change", event => {
-  localStorage.setItem("autocalc-theme", event.target.value);
   applyTheme(event.target.value);
+  savePreference("autocalc-theme", event.target.value);
 });
 document.getElementById("font-select").addEventListener("change", event => {
-  localStorage.setItem("autocalc-font", event.target.value);
   applyFont(event.target.value);
+  savePreference("autocalc-font", event.target.value);
 });
 document.getElementById("reset-button").addEventListener("click", () => {
   renderFields();
@@ -507,12 +545,20 @@ document.getElementById("reset-button").addEventListener("click", () => {
 });
 form.addEventListener("submit", event => event.preventDefault());
 
-const savedTheme = localStorage.getItem("autocalc-theme") || "light";
-const savedFont = localStorage.getItem("autocalc-font") || "normal";
+const savedTheme = readPreference("autocalc-theme", "light", ["light", "dark", "system"]);
+const savedFont = readPreference("autocalc-font", "normal", ["normal", "large", "larger"]);
 document.getElementById("theme-select").value = savedTheme;
 document.getElementById("font-select").value = savedFont;
 applyTheme(savedTheme);
 applyFont(savedFont);
+const handleSystemThemeChange = () => {
+  if (document.getElementById("theme-select").value === "system") applyTheme("system");
+};
+if (systemTheme.addEventListener) {
+  systemTheme.addEventListener("change", handleSystemThemeChange);
+} else if (systemTheme.addListener) {
+  systemTheme.addListener(handleSystemThemeChange);
+}
 renderNav();
 renderModes();
 renderFields();

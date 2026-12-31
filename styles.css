@@ -78,6 +78,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
 .heading-badge span { color: var(--green); }
 .calculator-card { padding: 0 25px 21px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); box-shadow: var(--shadow); }
 .tabs { display: flex; min-height: 54px; align-items: stretch; gap: 21px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.tabs[hidden] { display: none; }
 .tab-button { position: relative; flex: 0 0 auto; padding: 0 2px; border: 0; background: transparent; color: var(--muted); font-size: calc(11px * var(--font-scale)); font-weight: 600; cursor: pointer; }
 .tab-button.active { color: var(--green); }
 .tab-button.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--green); content: ""; }
@@ -138,6 +139,10 @@ main { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
 }
 @media (max-width: 390px) {
   main { padding: 0 12px; }.hero { padding-right: 17px; padding-left: 17px; }.hero h1 { font-size: calc(32px * var(--font-scale)); }.calculator-card { padding-right: 12px; padding-left: 12px; }.form-fields { column-gap: 9px; }
+}
+@media (max-width: 380px) {
+  .topbar { height: auto; min-height: 60px; flex-wrap: wrap; gap: 8px; padding-top: 9px; padding-bottom: 9px; }
+  .top-actions { width: 100%; justify-content: flex-end; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
