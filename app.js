@@ -30,7 +30,8 @@ const fields = {
   carPrice: { label: "Ціна авто за кордоном", unit: "€", value: 10000, min: 0, step: 100 },
   engine: { label: "Об'єм двигуна", unit: "см³", value: 1600, min: 0, step: 100 },
   age: { label: "Вік авто", unit: "років", value: 5, min: 0, step: 1 },
-  delivery: { label: "Доставка, брокер, сертифікація", unit: "€", value: 1500, min: 0, step: 50 },
+  delivery: { label: "Доставка до кордону", unit: "€", value: 1000, min: 0, step: 50 },
+  extraCosts: { label: "Брокер, сертифікація та послуги", unit: "€", value: 500, min: 0, step: 50 },
   exchange: { label: "Курс євро", unit: "₴ / €", value: 47, min: 0, step: 0.1 },
   battery: { label: "Ємність батареї", unit: "кВт·год", value: 60, min: 0, step: 1 },
   registrationFee: { label: "Реєстрація та номери", unit: "₴", value: 1360, min: 0, step: 10 },
@@ -234,6 +235,7 @@ function renderFields() {
       add("engine");
       add("age");
       add("delivery");
+      add("extraCosts");
       add("exchange");
       add("registrationFee");
       add("battery", "Ємність батареї (для електро)");
@@ -298,7 +300,7 @@ function compute(v) {
       return [
         item("Загальна вартість", money(total), { primary: true }),
         item("На одного пасажира", money(perPassenger), { primary: true }),
-        item("Вартість 1 км", money(v.distance > 0 ? total / v.distance : 0)),
+        item("Вартість 1 км", v.distance > 0 ? money(total / v.distance) : "—"),
         item("Вартість енергії", money(v.distance * v.consumption * v.fuelPrice / 100))
       ];
     }
@@ -321,7 +323,7 @@ function compute(v) {
       const annual = fuel + v.annualInsurance + v.annualService + v.annualTires + v.annualParking + v.depreciation;
       return [
         item("Витрати за місяць", money(annual / 12), { primary: true }),
-        item("Вартість 1 км", money(v.annualKm > 0 ? annual / v.annualKm : 0), { primary: true }),
+        item("Вартість 1 км", v.annualKm > 0 ? money(annual / v.annualKm) : "—", { primary: true }),
         item("Витрати за рік", money(annual)),
         item("Пальне на рік", money(fuel)),
         item("Страхування, ТО, гума та паркінг", money(v.annualInsurance + v.annualService + v.annualTires + v.annualParking)),
@@ -339,7 +341,7 @@ function compute(v) {
       const pensionBase = (customsValue + duty + excise) * v.exchange;
       const pensionRate = v.fuelType === "electric" ? 0 : pensionBase <= 549120 ? 0.03 : pensionBase <= 965120 ? 0.04 : 0.05;
       const pension = pensionBase * pensionRate;
-      const total = (customsValue + duty + excise + vat) * v.exchange + pension + v.registrationFee;
+      const total = (customsValue + duty + excise + vat) * v.exchange + v.extraCosts * v.exchange + pension + v.registrationFee;
       return [
         item("Орієнтовно «під ключ»", money(total), { primary: true }),
         item("Мито", money(duty * v.exchange)),
@@ -347,8 +349,12 @@ function compute(v) {
         item("ПДВ", money(vat * v.exchange)),
         item("Пенсійний фонд", money(pension)),
         item("Реєстрація та номери", money(v.registrationFee)),
+        item("Брокер, сертифікація та послуги", money(v.extraCosts * v.exchange)),
         item("Митна вартість", money(customsValue * v.exchange)),
-        item("Ставка пенсійного збору", `${number(pensionRate * 100, 0)}%`, { note: "Пороги 2026 року · електромобілі звільнені" }),
+        item("Ставка пенсійного збору", `${number(pensionRate * 100, 0)}%`, {
+          note: "Пороги 2026 року · електромобілі звільнені",
+          link: "https://hsc.gov.ua/2026/01/01/pensijnij-zbir-pri-pershij-reyestratsiyi-legkovogo-avtomobilya-v-ukrayini-u-2026-rotsi/"
+        }),
         item("Курс євро", `${number(v.exchange, 2)} ₴`, { note: "Орієнтовні ставки 2026 року. Перевірте актуальні тарифи перед купівлею." })
       ];
     }
@@ -435,6 +441,15 @@ function calculate() {
       note.className = "result-note";
       note.textContent = result.note;
       card.append(note);
+    }
+    if (result.link) {
+      const link = document.createElement("a");
+      link.className = "result-note source-link";
+      link.href = result.link;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Офіційні ставки 2026";
+      card.append(link);
     }
     results.append(card);
   }

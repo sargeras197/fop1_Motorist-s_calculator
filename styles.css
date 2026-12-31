@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-body { min-width: 360px; margin: 0; background: var(--bg); color: var(--text); }
+body { min-width: 320px; margin: 0; background: var(--bg); color: var(--text); }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; }
 button, select { -webkit-tap-highlight-color: transparent; }
@@ -83,6 +83,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
 .tab-button.active::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--green); content: ""; }
 .form-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 20px; padding: 21px 0 18px; }
 .field { display: grid; gap: 7px; min-width: 0; }
+.field[hidden] { display: none; }
 .field.full-width { grid-column: 1 / -1; }
 .field label { display: flex; align-items: center; gap: 5px; color: #49534c; font-size: calc(11px * var(--font-scale)); font-weight: 600; }
 .field-unit { margin-left: auto; color: var(--muted); font-size: calc(10px * var(--font-scale)); font-weight: 400; }
@@ -104,6 +105,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
 .result-value { display: block; overflow-wrap: anywhere; margin-top: 3px; color: var(--text); font-family: "Segoe UI", Arial, sans-serif; font-size: clamp(calc(16px * var(--font-scale)), calc(2vw * var(--font-scale)), calc(21px * var(--font-scale))); font-weight: 800; letter-spacing: -.5px; }
 .result-card.primary .result-value { color: var(--green-deep); }
 .result-note { display: block; margin-top: 4px; color: var(--muted); font-size: calc(9px * var(--font-scale)); }
+.source-link { color: var(--green); text-decoration: underline; text-underline-offset: 2px; }
 .result-extra { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 0 0; }
 .result-chip { padding: 6px 9px; border-radius: 7px; background: var(--surface-muted); color: #58625b; font-size: calc(10px * var(--font-scale)); }
 .copy-button { margin-left: auto; padding: 6px 9px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--green); font-size: calc(10px * var(--font-scale)); font-weight: 600; cursor: pointer; }
@@ -126,7 +128,7 @@ main { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
   .site-footer { padding-right: 25px; padding-left: 25px; }
 }
 @media (max-width: 680px) {
-  body { min-width: 360px; }.topbar { height: 60px; padding: 0 12px; }.brand { font-size: calc(17px * var(--font-scale)); }.brand-icon { width: 28px; height: 28px; }
+  body { min-width: 320px; }.topbar { height: 60px; padding: 0 12px; }.brand { font-size: calc(17px * var(--font-scale)); }.brand-icon { width: 28px; height: 28px; }
   .top-actions { gap: 5px; }.select-wrap select { min-height: 33px; padding-left: 7px; padding-right: 22px; background-position: right 7px center; font-size: calc(10px * var(--font-scale)); }.font-select-wrap { display: block; }
   main { padding: 0 15px; }.hero { min-height: 222px; margin-top: 17px; padding: 27px 23px; }.hero h1 { font-size: calc(36px * var(--font-scale)); letter-spacing: -1.5px; }.hero-copy > p { max-width: 390px; font-size: calc(12px * var(--font-scale)); }.eyebrow { font-size: calc(10px * var(--font-scale)); }.hero-art { position: absolute; right: -126px; bottom: -36px; opacity: .27; }.hero-copy { max-width: 100%; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 23px; }.sidebar { padding: 0; }.sidebar-heading { margin: 0 0 9px 3px; }.calculator-nav { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: thin; }.nav-item { width: auto; min-width: max-content; min-height: 37px; gap: 7px; padding: 0 9px; font-size: calc(10px * var(--font-scale)); }.nav-icon { width: 22px; height: 22px; flex-basis: 22px; font-size: calc(12px * var(--font-scale)); }.sidebar-note { display: none; }
@@ -152,3 +154,5 @@ main { max-width: 1260px; margin: 0 auto; padding: 0 40px; }
 [data-theme="dark"] .nav-item { color: #b6c0b8; }
 [data-theme="dark"] .nav-item.active { color: #b4e1c1; }
 [data-theme="dark"] .nav-item.active .nav-icon { background: #334a39; }
+[data-theme="dark"] .brand-icon { color: #14231a; }
+[data-theme="dark"] .toast { background: #355741; }
