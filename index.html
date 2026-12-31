@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f8" />
+    <meta
+      name="description"
+      content="Безкоштовні онлайн-калькулятори для автомобілістів: витрати на поїздку, окупність, вартість володіння, розмитнення, шини та інше."
+    />
+    <title>АвтоКальк — калькулятори для водіїв</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти до калькулятора</a>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="АвтоКальк — на головну">
+        <span class="brand-icon" aria-hidden="true">A</span>
+        <span>авто<span class="brand-accent">кальк</span></span>
+      </a>
+      <nav class="top-actions" aria-label="Налаштування сайту">
+        <label class="select-wrap">
+          <span class="visually-hidden">Тема оформлення</span>
+          <select id="theme-select" aria-label="Тема оформлення">
+            <option value="light">☀ Світла</option>
+            <option value="dark">☾ Темна</option>
+            <option value="system">◐ Системна</option>
+          </select>
+        </label>
+        <label class="select-wrap font-select-wrap">
+          <span class="visually-hidden">Розмір шрифту</span>
+          <select id="font-select" aria-label="Розмір шрифту">
+            <option value="normal">Aa Звичайний</option>
+            <option value="large">Aa Великий</option>
+            <option value="larger">Aa Дуже великий</option>
+          </select>
+        </label>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="live-dot"></span> Безкоштовно · Без реєстрації</span>
+          <h1>З автомобілем —<br /><span>усе пораховано.</span></h1>
+          <p>Зрозумілі калькулятори для водіїв. Оберіть потрібний, введіть свої дані й отримайте відповідь за секунди.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card">
+            <span class="art-card-label">ваша поїздка</span>
+            <span class="art-card-value">₴ 842<span class="art-cursor">_</span></span>
+            <span class="art-card-bottom"><span>↗</span> усе враховано</span>
+          </div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">✳</span>
+          <div class="art-pill"><span>✓</span> Вигідно та просто</div>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Калькулятори">
+        <aside class="sidebar">
+          <h2 class="sidebar-heading">ІНСТРУМЕНТИ</h2>
+          <nav class="calculator-nav" id="calculator-nav" aria-label="Список калькуляторів"></nav>
+          <div class="sidebar-note">
+            <span class="note-icon">✳</span>
+            <p><strong>Рахуйте з упевненістю</strong><br />Усі розрахунки — просто у вашому браузері. Ваші дані нікуди не передаються.</p>
+          </div>
+        </aside>
+        <section class="calculator-area">
+          <div class="calculator-heading">
+            <div>
+              <div class="breadcrumb"><span>АвтоКальк</span><span aria-hidden="true">/</span><span id="breadcrumb-current">Поїздка</span></div>
+              <h2 id="calculator-title">Вартість поїздки</h2>
+              <p id="calculator-description">Дізнайтеся повну вартість маршруту та розділіть витрати між пасажирами.</p>
+            </div>
+            <div class="heading-badge"><span>✳</span> Безкоштовний інструмент</div>
+          </div>
+          <div class="calculator-card">
+            <div class="tabs" id="mode-tabs" role="tablist" aria-label="Варіант розрахунку"></div>
+            <form id="calculator-form" novalidate>
+              <div id="form-fields" class="form-fields"></div>
+              <div class="form-footer">
+                <span class="form-hint"><span aria-hidden="true">↳</span> Введіть дані — результат оновиться автоматично</span>
+                <button class="reset-button" id="reset-button" type="button"><span aria-hidden="true">↺</span> Скинути</button>
+              </div>
+            </form>
+            <section id="results" class="results" aria-live="polite" aria-label="Результат розрахунку"></section>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">◈</span> Дані залишаються на вашому пристрої. Без реєстрації та відстеження.</p>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-icon" aria-hidden="true">A</span><span>авто<span class="brand-accent">кальк</span></span></a>
+      <span class="footer-credit">Ідея та керівництво проєктом — Таранущенко В. П. <span class="footer-separator">·</span> Розробка — Сергій Євдокимов</span>
+      <span class="footer-year">Для водіїв України 🇺🇦</span>
+      <div class="footer-contacts">
+        <a href="tel:+380509526685">Таранущенко В. П.: +380 50 952 66 85</a>
+        <a href="mailto:s.yevdokymov2015@gmail.com">Сергій Євдокимов: s.yevdokymov2015@gmail.com</a>
+        <a href="mailto:autoshkolanova@gmail.com">autoshkolanova@gmail.com</a>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
